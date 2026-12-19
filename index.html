@@ -289,34 +289,76 @@
     }
 
     .modal-hero {
-      padding: 1.65rem 1.75rem 1.35rem;
-      color: #fff;
       position: relative;
+      height: 240px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      justify-content: flex-end;
+      padding: 1.35rem 1.75rem;
+      color: #fff;
+      background-color: #163042;
+    }
+
+    .modal-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .modal-backdrop.open .modal-hero-img {
+      transform: scale(1.03);
+    }
+
+    .modal-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(12, 24, 34, 0.84) 0%,
+        rgba(12, 24, 34, 0.34) 48%,
+        rgba(12, 24, 34, 0.14) 100%
+      );
+      pointer-events: none;
+    }
+
+    .modal-hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
     }
 
     .modal-close {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 3;
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(16, 30, 42, 0.56);
+      backdrop-filter: blur(4px);
       color: #fff;
       font-size: 1.35rem;
       line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .modal-close:hover {
-      background: rgba(255, 255, 255, 0.36);
+      background: rgba(16, 30, 42, 0.82);
+      transform: scale(1.06);
     }
 
     .modal-tag {
@@ -477,11 +519,14 @@
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-province-name">
     <div class="modal">
       <div class="modal-hero" id="modal-hero">
+        <img class="modal-hero-img" id="modal-img" src="" alt="" />
         <button class="modal-close" id="modal-close" aria-label="Chiudi scheda">&times;</button>
-        <span class="modal-tag" id="modal-tag"></span>
-        <div class="modal-title">
-          <span class="modal-emoji" id="modal-emoji" aria-hidden="true"></span>
-          <span id="modal-province-name"></span>
+        <div class="modal-hero-content">
+          <span class="modal-tag" id="modal-tag"></span>
+          <div class="modal-title">
+            <span class="modal-emoji" id="modal-emoji" aria-hidden="true"></span>
+            <span id="modal-province-name"></span>
+          </div>
         </div>
       </div>
       <div class="modal-body">
@@ -520,6 +565,7 @@
         hero: "linear-gradient(135deg, #2b8a78 0%, #1d5f53 100%)",
         emoji: "🥘",
         dish: "Pancotto foggiano con erbe di campo",
+        image: "images/fg.jpg",
         description: "Piatto contadino del Gargano e della Capitanata: pane raffermo cotto insieme a patate, pomodorini e verdure spontanee di stagione, servito caldo con un filo generoso di olio extravergine d’oliva.",
         ingredients: ["Pane raffermo", "Erbe spontanee (cicoria, borragine)", "Patate", "Pomodorini", "Aglio e peperoncino", "Olio EVO del Gargano"],
         note: "<strong>Da provare anche:</strong> i troccoli ai frutti di mare e il caciocavallo podolico del Gargano.",
@@ -533,6 +579,7 @@
         hero: "linear-gradient(135deg, #d9822b 0%, #a85c16 100%)",
         emoji: "🧀",
         dish: "Burrata di Andria IGP",
+        image: "images/bt.jpg",
         description: "Icona dell’arte casearia pugliese nata ad Andria: un morbido involucro di pasta filata che racchiude un cuore cremoso di panna e stracciatella, perfetta con pomodori maturi e basilico.",
         ingredients: ["Latte vaccino", "Panna fresca", "Stracciatella", "Siero innesto", "Sale"],
         note: "<strong>Da provare anche:</strong> le cartellate nel periodo natalizio e il pane con olio extravergine cultivar Coratina.",
@@ -546,6 +593,7 @@
         hero: "linear-gradient(135deg, #c8553d 0%, #943623 100%)",
         emoji: "🍝",
         dish: "Orecchiette con le cime di rapa",
+        image: "images/ba.jpg",
         description: "Il piatto simbolo della cucina barese e della Puglia: pasta fresca fatta a mano a forma di piccola orecchia, saltata in padella con cime di rapa, aglio, acciughe e peperoncino.",
         ingredients: ["Semola rimacinata", "Cime di rapa", "Aglio", "Filetti di acciuga", "Peperoncino", "Olio EVO"],
         note: "<strong>Da provare anche:</strong> la focaccia barese, il riso patate e cozze (tiella) e il pane di Altamura DOP.",
@@ -559,6 +607,7 @@
         hero: "linear-gradient(135deg, #2c6fb0 0%, #1b4b7a 100%)",
         emoji: "🦪",
         dish: "Cozze alla tarantina",
+        image: "images/ta.jpg",
         description: "Celebre ricetta di mare del Mar Piccolo: cozze aperte velocemente in tegame con olio extravergine, aglio, pomodori freschi, prezzemolo e una macinata di pepe nero.",
         ingredients: ["Cozze tarantine", "Pomodorini", "Aglio", "Prezzemolo fresco", "Pepe nero", "Olio EVO"],
         note: "<strong>Da provare anche:</strong> i tubettini con le cozze e il risotto alla pescatora.",
@@ -572,6 +621,7 @@
         hero: "linear-gradient(135deg, #6b8f3e 0%, #486327 100%)",
         emoji: "🌿",
         dish: "Fave e cicoria selvatica",
+        image: "images/br.jpg",
         description: "Classico intramontabile dell’Alto Salento e della piana degli ulivi: una vellutata calda di fave decorticate accompagnata da cicoria di campo bollita e profumata con olio novello.",
         ingredients: ["Fave secche decorticate", "Cicoria selvatica", "Olio EVO", "Sale", "Pane tostato"],
         note: "<strong>Da provare anche:</strong> le braciole di cavallo alla brindisina e le bombette della Valle d’Itria.",
@@ -585,6 +635,7 @@
         hero: "linear-gradient(135deg, #9a4d7c 0%, #6d3156 100%)",
         emoji: "🍲",
         dish: "Ciceri e tria",
+        image: "images/le.jpg",
         description: "Antichissimo primo piatto della tradizione salentina: pasta di acqua e semola (tria) in parte lessata e in parte fritta per dare croccantezza, unita ai ceci cotti lentamente con aromi.",
         ingredients: ["Ceci", "Semola di grano duro", "Olio EVO per friggere", "Alloro", "Aglio", "Pepe nero"],
         note: "<strong>Da provare anche:</strong> il rustico leccese e, per chiudere in dolcezza, il pasticciotto alla crema.",
@@ -600,6 +651,7 @@
 
     const modalBackdrop = document.getElementById("modal-backdrop");
     const modalHero = document.getElementById("modal-hero");
+    const modalImg = document.getElementById("modal-img");
     const modalTag = document.getElementById("modal-tag");
     const modalEmoji = document.getElementById("modal-emoji");
     const modalProvinceName = document.getElementById("modal-province-name");
@@ -689,6 +741,8 @@
       tooltip.classList.remove("visible");
 
       modalHero.style.background = prov.hero;
+      modalImg.src = prov.image;
+      modalImg.alt = prov.dish;
       modalTag.textContent = `Provincia di ${prov.label} (${prov.code})`;
       modalEmoji.textContent = prov.emoji;
       modalProvinceName.textContent = prov.label;
